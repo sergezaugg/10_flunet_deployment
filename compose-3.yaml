@@ -29,13 +29,13 @@ services:
       - flunet_data:/data:ro
   # Streamlit application 2
   flunet_explorer:
-    image: sergezaugg/flunet-explorer:v0.13.2
+    image: sergezaugg/flunet-explorer:1.0.0
     container_name: flunet-explorer-3
     restart: unless-stopped
     depends_on:
       - flunet_preproc
     environment:
-      DEPLOY_MODE: "docker"
+      DEPLOY_MODE: "data-service"
     ports:
       - "50217:8501"
     volumes:
