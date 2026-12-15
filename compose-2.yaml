@@ -24,7 +24,7 @@ services:
     environment:
       DEPLOY_MODE: "docker"
     ports:
-      - "50212:8501"
+      - "50214:8501"
     volumes:
       - flunet_data:/data:ro
   # Streamlit application 2
@@ -37,7 +37,7 @@ services:
     environment:
       DEPLOY_MODE: "docker"
     ports:
-      - "50213:8501"
+      - "50215:8501"
     volumes:
       - flunet_data:/data:ro
 

@@ -1,0 +1,44 @@
+# 
+name: flunet-stack-3
+volumes:
+  flunet_data:
+    name: flunet-data-3
+services:
+  # Data preparation service
+  flunet_preproc:
+    image: sergezaugg/flunet-preproc:0.9.4
+    container_name: flunet-preproc-3
+    restart: unless-stopped
+    environment:
+      INTERVAL: "1800"
+      PAR: "2"
+    volumes:
+      - flunet_data:/data
+  # Streamlit application 1
+  flunet_minidash:
+    image: sergezaugg/flunet-minidash:1.2.3
+    container_name: flunet-minidash-3
+    restart: unless-stopped
+    depends_on:
+      - flunet_preproc
+    environment:
+      DEPLOY_MODE: "data-service"
+    ports:
+      - "50216:8501"
+    volumes:
+      - flunet_data:/data:ro
+  # Streamlit application 2
+  flunet_explorer:
+    image: sergezaugg/flunet-explorer:v0.13.2
+    container_name: flunet-explorer-3
+    restart: unless-stopped
+    depends_on:
+      - flunet_preproc
+    environment:
+      DEPLOY_MODE: "docker"
+    ports:
+      - "50217:8501"
+    volumes:
+      - flunet_data:/data:ro
+
+    
