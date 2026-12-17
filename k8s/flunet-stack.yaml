@@ -1,4 +1,3 @@
-
 # ==========================================
 # 1. Shared persistent storage
 # ==========================================
@@ -8,7 +7,7 @@ metadata:
   name: flunet-data
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
       storage: 1Gi
