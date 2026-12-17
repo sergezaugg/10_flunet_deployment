@@ -1,0 +1,161 @@
+
+# ==========================================
+# 1. Shared persistent storage
+# ==========================================
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: flunet-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+# ==========================================
+# 2. Preprocessor deployment
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flunet-preproc
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: flunet-preproc
+  template:
+    metadata:
+      labels:
+        app: flunet-preproc
+    spec:
+      containers:
+        - name: flunet-preproc
+          image: sergezaugg/flunet-preproc:0.9.5
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: INTERVAL
+              value: "1800"
+            - name: PAR
+              value: "2"
+          volumeMounts:
+            - name: flunet-data
+              mountPath: /data
+      volumes:
+        - name: flunet-data
+          persistentVolumeClaim:
+            claimName: flunet-data
+
+---
+# ==========================================
+# 3. MiniDash deployment
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flunet-minidash
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flunet-minidash
+  template:
+    metadata:
+      labels:
+        app: flunet-minidash
+    spec:
+      containers:
+        - name: flunet-minidash
+          image: sergezaugg/flunet-minidash:1.2.5
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DEPLOY_MODE
+              value: "data-service"
+          ports:
+            - containerPort: 8501
+          volumeMounts:
+            - name: flunet-data
+              mountPath: /data
+              readOnly: true
+      volumes:
+        - name: flunet-data
+          persistentVolumeClaim:
+            claimName: flunet-data
+
+---
+# ==========================================
+# 4. MiniDash service
+# ==========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: flunet-minidash
+spec:
+  type: NodePort
+  selector:
+    app: flunet-minidash
+  ports:
+    - port: 8501
+      targetPort: 8501
+      nodePort: 30218
+      protocol: TCP
+
+
+
+---
+# ==========================================
+# 5. Explorer deployment
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flunet-explorer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flunet-explorer
+  template:
+    metadata:
+      labels:
+        app: flunet-explorer
+    spec:
+      containers:
+        - name: flunet-explorer
+          image: sergezaugg/flunet-explorer:1.0.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: DEPLOY_MODE
+              value: "data-service"
+          ports:
+            - containerPort: 8501
+          volumeMounts:
+            - name: flunet-data
+              mountPath: /data
+              readOnly: true
+      volumes:
+        - name: flunet-data
+          persistentVolumeClaim:
+            claimName: flunet-data
+
+---
+# ==========================================
+# 6. Explorer service
+# ==========================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: flunet-explorer
+spec:
+  type: NodePort
+  selector:
+    app: flunet-explorer
+  ports:
+    - port: 8501
+      targetPort: 8501
+      nodePort: 30217
+      protocol: TCP

@@ -1,0 +1,20 @@
+kubectl get storageclass
+kubectl get nodes
+
+
+kubectl apply -f k8s/flunet-stack.yaml
+
+kubectl apply -f k8s/flunet-stack.yaml
+
+
+kubectl delete -f k8s/flunet-stack.yaml
+
+kubectl get deployments
+kubectl get pods
+kubectl get pvc
+kubectl get services
+
+localhost:30216
+localhost:30217
+
+
