@@ -2,9 +2,9 @@ kubectl get storageclass
 kubectl get nodes
 
 
-kubectl apply -f k8s/flunet-stack.yaml
+kubectl apply -f k8s/k-flunet-stack-nodeport-001.yaml
 
-kubectl delete -f k8s/flunet-stack.yaml
+kubectl delete -f k8s/k-flunet-stack-nodeport-001.yaml
 
 kubectl delete pvc flunet-data
 
@@ -16,9 +16,8 @@ kubectl get services
 
 localhost:30216
 localhost:30217
+localhost:30218
 
 kubectl exec deployment/flunet-minidash -- ls -lah /data
 kubectl exec deployment/flunet-minidash -- find /data -maxdepth 3 -type f
-
-
 

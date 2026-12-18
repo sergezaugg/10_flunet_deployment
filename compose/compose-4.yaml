@@ -28,6 +28,8 @@ services:
     volumes:
       - flunet_data:/data:ro
   # Streamlit application 2
+
+  
   flunet_explorer:
     image: sergezaugg/flunet-explorer:1.0.2
     container_name: flunet-explorer-3
