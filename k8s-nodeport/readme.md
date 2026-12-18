@@ -1,6 +1,6 @@
 
 
-# Local Deploy with kubernetes
+# Local Kubernetes deployment
 
 ### Examine k8s environment
 

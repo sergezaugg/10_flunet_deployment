@@ -1,17 +1,11 @@
 # Tracking of Flunet apps deployments
 
-- Docker compose files   
-- TBD
+- Local Docker Compose deployment
+- Local Kubernetes deployment
 
 # Usage
-```
+- see readmes in sub-directories
 
-docker compose -f compose/compose-1.yaml up -d            
-docker compose -f compose/compose-2.yaml up -d  
-docker compose -f compose/compose-3.yaml up -d            
-docker compose -f compose/compose-4.yaml up -d         
-
-```
 ### License
 [MIT © 2026 Serge Zaugg](LICENSE)
 

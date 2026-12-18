@@ -11,7 +11,6 @@ spec:
   resources:
     requests:
       storage: 1Gi
-
 ---
 # ==========================================
 # 2. Preprocessor deployment
@@ -126,7 +125,6 @@ spec:
         - name: flunet-data
           persistentVolumeClaim:
             claimName: flunet-data
-
 ---
 # ==========================================
 # MiniDash service
