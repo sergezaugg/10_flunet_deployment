@@ -19,6 +19,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: flunet-preproc
+  labels:
+    stack: flunet
 spec:
   replicas: 1
   strategy:

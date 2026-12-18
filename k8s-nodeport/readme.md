@@ -16,7 +16,12 @@ kubectl get storageclass
 ```powershell
 # creates or update app-stack
 kubectl apply -f k8s-nodeport/k-flunet-stack-nodeport-002.yaml
-# 
+ 
+# scale up or down
+kubectl scale deployment -l stack=flunet --replicas=0
+kubectl scale deployment -l stack=flunet --replicas=2
+
+# Stop all FluNet application Pods
 # kubectl delete -f k8s-nodeport/k-flunet-stack-nodeport-002.yaml
 ```
 
