@@ -1,5 +1,3 @@
-
-
 # Local Kubernetes deployment
 
 ### Examine k8s environment
@@ -15,14 +13,14 @@ kubectl get storageclass
 
 ```powershell
 # creates or update app-stack
-kubectl apply -f k8s-nodeport/k-flunet-stack-nodeport-003.yaml
+kubectl apply -f k8s-stack-nodeport/k-flunet-stack-nodeport-003.yaml
  
 # scale up or down
 kubectl scale deployment -l stack=flunet --replicas=0
 kubectl scale deployment -l stack=flunet --replicas=2
 
 # Stop all FluNet application Pods
-# kubectl delete -f k8s-nodeport/k-flunet-stack-nodeport-002.yaml
+# kubectl delete -f k8s-stack-nodeport/k-flunet-stack-nodeport-003.yaml
 ```
 
 http://localhost:30218
@@ -49,6 +47,9 @@ kubectl get pvc
 kubectl exec deployment/flunet-minidash -- ls -l /data
 kubectl exec deployment/flunet-explorer -- ls -l /data
 ```
+
+
+
 
 
 
