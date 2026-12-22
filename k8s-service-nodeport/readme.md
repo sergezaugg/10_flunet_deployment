@@ -13,14 +13,19 @@ kubectl get storageclass
 
 ```powershell
 # creates or update app-stack
-kubectl apply -f k8s-stack-nodeport/k-flunet-service-nodeport.yaml
+kubectl apply -f k8s-service-nodeport/k-flunet-service-nodeport.yaml
  
 # scale up or down
 kubectl scale deployment -l depl-mode=flunet-service --replicas=0
 kubectl scale deployment -l depl-mode=flunet-service --replicas=2
 
 # Stop all FluNet application Pods
-kubectl delete -f k8s-stack-nodeport/k-flunet-service-nodeport.yaml
+kubectl delete -f k8s-service-nodeport/k-flunet-service-nodeport.yaml
+
+kubectl rollout restart deployment flunet-minidash
+kubectl rollout restart deployment flunet-explorer
+
+
 ```
 
 http://localhost:30218
@@ -32,8 +37,10 @@ http://localhost:30217
 ```powershell
 # Display flunet services and their exposed ports
 kubectl get svc -l depl-mode=flunet-service
+
 # Display flunet deployments and status
 kubectl get deployments -l depl-mode=flunet-service
+
 # Display flunet Pods and status
 kubectl get pods -l depl-mode=flunet-service
 ```

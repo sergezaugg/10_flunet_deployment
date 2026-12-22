@@ -5,10 +5,8 @@
 ### Examine k8s environment
 
 ```powershell
-# check availabel nodes 
+# check available nodes 
 kubectl get nodes
-
-
 ```
 
 ### Direct deployment (Without flunet-preproc (data service and shared volume))
