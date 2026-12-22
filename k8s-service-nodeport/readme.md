@@ -26,7 +26,6 @@ kubectl rollout restart deployment flunet-explorer
 # Stop all FluNet application Pods
 kubectl delete -f k8s-service-nodeport/k-flunet-service-nodeport.yaml
 
-
 ```
 
 http://localhost:30218
@@ -55,9 +54,3 @@ kubectl get pvc
 kubectl exec deployment/flunet-minidash -- ls -l /data
 kubectl exec deployment/flunet-explorer -- ls -l /data
 ```
-
-
-
-
-
-
