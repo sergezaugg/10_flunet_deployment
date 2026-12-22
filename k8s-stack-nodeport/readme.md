@@ -1,4 +1,4 @@
-# Local Kubernetes deployment
+# Local Kubernetes deployment with data service
 
 ### Examine k8s environment
 

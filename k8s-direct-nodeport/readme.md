@@ -1,4 +1,6 @@
-# Local Kubernetes deployment
+# Local Kubernetes direct deployment 
+
+- ! This is NOT primary intended deployment form for kubernetes!
 
 ### Examine k8s environment
 
@@ -17,7 +19,7 @@ kubectl apply -f k8s-direct-nodeport/k-flunet-direct-nodeport.yaml
 
 # scale up or down
 kubectl scale deployment -l depl-mode=flunet-direct --replicas=0
-kubectl scale deployment -l depl-mode=flunet-direct --replicas=3
+kubectl scale deployment -l depl-mode=flunet-direct --replicas=2
 
 kubectl delete -f k8s-direct-nodeport/k-flunet-direct-nodeport.yaml
 

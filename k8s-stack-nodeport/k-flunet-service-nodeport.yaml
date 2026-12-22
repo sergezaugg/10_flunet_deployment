@@ -136,7 +136,6 @@ metadata:
     depl-mode: flunet-service
 spec:
   type: NodePort
-  # Session affinity
   sessionAffinity: ClientIP
   sessionAffinityConfig:
     clientIP:
@@ -159,7 +158,6 @@ metadata:
     depl-mode: flunet-service
 spec:
   type: NodePort
-  # Session affinity
   sessionAffinity: ClientIP
   sessionAffinityConfig:
     clientIP:
