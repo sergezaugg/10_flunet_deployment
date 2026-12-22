@@ -13,14 +13,14 @@ kubectl get storageclass
 
 ```powershell
 # creates or update app-stack
-kubectl apply -f k8s-stack-nodeport/k-flunet-stack-nodeport-003.yaml
+kubectl apply -f k8s-stack-nodeport/k-flunet-service-nodeport.yaml
  
 # scale up or down
-kubectl scale deployment -l stack=flunet --replicas=0
-kubectl scale deployment -l stack=flunet --replicas=2
+kubectl scale deployment -l depl-mode=flunet-service --replicas=0
+kubectl scale deployment -l depl-mode=flunet-service --replicas=2
 
 # Stop all FluNet application Pods
-# kubectl delete -f k8s-stack-nodeport/k-flunet-stack-nodeport-003.yaml
+kubectl delete -f k8s-stack-nodeport/k-flunet-service-nodeport.yaml
 ```
 
 http://localhost:30218
@@ -31,11 +31,11 @@ http://localhost:30217
 
 ```powershell
 # Display flunet services and their exposed ports
-kubectl get svc -l stack=flunet
+kubectl get svc -l depl-mode=flunet-service
 # Display flunet deployments and status
-kubectl get deployments -l stack=flunet
+kubectl get deployments -l depl-mode=flunet-service
 # Display flunet Pods and status
-kubectl get pods -l stack=flunet
+kubectl get pods -l depl-mode=flunet-service
 ```
 
 ### Inspect PVC 

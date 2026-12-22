@@ -5,33 +5,47 @@
 ```powershell
 # check availabel nodes 
 kubectl get nodes
-# lists the storage types available in cluster
-kubectl get storageclass
+
+
 ```
 
 ### Direct deployment (Without flunet-preproc (data service and shared volume))
 
 ```powershell
 
-kubectl apply -f k8s-direct-nodeport/k-flunet-direct-001.yaml
+kubectl apply -f k8s-direct-nodeport/k-flunet-direct-nodeport.yaml
 
-kubectl delete -f k8s-direct-nodeport/k-flunet-direct-001.yaml
+# scale up or down
+kubectl scale deployment -l depl-mode=flunet-direct --replicas=0
+kubectl scale deployment -l depl-mode=flunet-direct --replicas=3
+
+kubectl delete -f k8s-direct-nodeport/k-flunet-direct-nodeport.yaml
 
 kubectl rollout restart deployment flunet-minidash-direct
-
+kubectl rollout restart deployment flunet-explorer-direct
 ```
+
+
+### Check running apps
 
 http://localhost:30317
 
 http://localhost:30318
 
-### Check running app-stack
 
 ```powershell
+
+kubectl get deployments
+
 # Display flunet deployments and status
-kubectl get deployments -l stack=flunet
+kubectl get deployments -l depl-mode=flunet-direct
+
 # Display flunet Pods and status
-kubectl get pods -l stack=flunet
+kubectl get pods -l depl-mode=flunet-direct
+
+# get exposed ports 
+kubectl get services --field-selector spec.type=NodePort -l depl-mode=flunet-direct
+
 ```
 
 

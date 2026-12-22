@@ -4,22 +4,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: flunet-minidash-direct
+  name: flunet-minidash-direct #
   labels:
-    stack: flunet
+    depl-mode: flunet-direct
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
-      app: flunet-minidash
+      app: flunet-minidash #
   template:
     metadata:
       labels:
-        app: flunet-minidash
-        stack: flunet
+        app: flunet-minidash #
+        depl-mode: flunet-direct
     spec:
       containers:
-        - name: flunet-minidash
+        - name: flunet-minidash #
           image: sergezaugg/flunet-minidash:1.2.7
           imagePullPolicy: Always
           env:
@@ -38,9 +38,9 @@ kind: Deployment
 metadata:
   name: flunet-explorer-direct
   labels:
-    stack: flunet
+    depl-mode: flunet-direct
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels:
       app: flunet-explorer
@@ -48,7 +48,7 @@ spec:
     metadata:
       labels:
         app: flunet-explorer
-        stack: flunet
+        depl-mode: flunet-direct
     spec:
       containers:
         - name: flunet-explorer
@@ -67,13 +67,18 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: flunet-minidash-direct
+  name: flunet-minidash-direct #
   labels:
-    stack: flunet
+    depl-mode: flunet-direct
 spec:
   type: NodePort
+  # Session affinity
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
   selector:
-    app: flunet-minidash
+    app: flunet-minidash #
   ports:
     - port: 9000
       targetPort: 8501
@@ -87,9 +92,14 @@ kind: Service
 metadata:
   name: flunet-explorer-direct
   labels:
-    stack: flunet
+    depl-mode: flunet-direct
 spec:
   type: NodePort
+  # Session affinity
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
   selector:
     app: flunet-explorer
   ports:

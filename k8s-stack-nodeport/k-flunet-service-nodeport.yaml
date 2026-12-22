@@ -20,7 +20,7 @@ kind: Deployment
 metadata:
   name: flunet-preproc
   labels:
-    stack: flunet
+    depl-mode: flunet-service
 spec:
   replicas: 1
   strategy:
@@ -58,8 +58,7 @@ kind: Deployment
 metadata:
   name: flunet-minidash
   labels:
-    # app: flunet
-    stack: flunet
+    depl-mode: flunet-service
 spec:
   replicas: 1
   selector:
@@ -69,7 +68,7 @@ spec:
     metadata:
       labels:
         app: flunet-minidash
-        stack: flunet
+        depl-mode: flunet-service
     spec:
       containers:
         - name: flunet-minidash
@@ -97,8 +96,7 @@ kind: Deployment
 metadata:
   name: flunet-explorer
   labels:
-    # app: flunet
-    stack: flunet
+    depl-mode: flunet-service
 spec:
   replicas: 1
   selector:
@@ -108,7 +106,7 @@ spec:
     metadata:
       labels:
         app: flunet-explorer
-        stack: flunet
+        depl-mode: flunet-service
     spec:
       containers:
         - name: flunet-explorer
@@ -135,9 +133,14 @@ kind: Service
 metadata:
   name: flunet-minidash
   labels:
-    stack: flunet
+    depl-mode: flunet-service
 spec:
   type: NodePort
+  # Session affinity
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
   selector:
     app: flunet-minidash
   ports:
@@ -153,9 +156,14 @@ kind: Service
 metadata:
   name: flunet-explorer
   labels:
-    stack: flunet
+    depl-mode: flunet-service
 spec:
   type: NodePort
+  # Session affinity
+  sessionAffinity: ClientIP
+  sessionAffinityConfig:
+    clientIP:
+      timeoutSeconds: 10800
   selector:
     app: flunet-explorer
   ports:
