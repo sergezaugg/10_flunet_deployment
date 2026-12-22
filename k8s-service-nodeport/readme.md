@@ -15,15 +15,16 @@ kubectl get storageclass
 # creates or update app-stack
 kubectl apply -f k8s-service-nodeport/k-flunet-service-nodeport.yaml
  
-# scale up or down
+# scale up or down (will make running browser sessions inconsistent)
 kubectl scale deployment -l depl-mode=flunet-service --replicas=0
 kubectl scale deployment -l depl-mode=flunet-service --replicas=2
 
-# Stop all FluNet application Pods
-kubectl delete -f k8s-service-nodeport/k-flunet-service-nodeport.yaml
-
+# roll out new version (will make running browser sessions inconsistent)
 kubectl rollout restart deployment flunet-minidash
 kubectl rollout restart deployment flunet-explorer
+
+# Stop all FluNet application Pods
+kubectl delete -f k8s-service-nodeport/k-flunet-service-nodeport.yaml
 
 
 ```
